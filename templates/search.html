@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Search Blood Donors</h2>
+    <p style="color: #666; margin-bottom: 1.5rem;">Filter the database registry below to display localized donors.</p>
+    
+    <form method="GET" action="{{ url_for('search') }}" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end;">
+        <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+            <label for="blood_group">Blood Group</label>
+            <select name="blood_group" id="blood_group">
+                <option value="">-- All Blood Groups --</option>
+                <option value="A+" {% if blood_group == 'A+' %}selected{% endif %}>A+</option>
+                <option value="A-" {% if blood_group == 'A-' %}selected{% endif %}>A-</option>
+                <option value="B+" {% if blood_group == 'B+' %}selected{% endif %}>B+</option>
+                <option value="B-" {% if blood_group == 'B-' %}selected{% endif %}>B-</option>
+                <option value="AB+ {% if blood_group == 'AB+' %}selected{% endif %}">AB+</option>
+                <option value="AB-" {% if blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+                <option value="O+" {% if blood_group == 'O+' %}selected{% endif %}>O+</option>
+                <option value="O-" {% if blood_group == 'O-' %}selected{% endif %}>O-</option>
+            </select>
+        </div>
+
+        <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+            <label for="city">City Name</label>
+            <input type="text" name="city" id="city" value="{{ city }}" placeholder="e.g., Bengaluru">
+        </div>
+
+        <div style="flex: 0 0 auto;">
+            <button type="submit" class="btn btn-primary" style="padding: 0.7rem 2rem;">Search</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Registered Matching Donors</h3>
+    {% if results %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Donor Name</th>
+                        <th>Blood Group</th>
+                        <th>City</th>
+                        <th>Availability</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donor in results %}
+                        <tr>
+                            <td>{{ donor['name'] }}</td>
+                            <td><strong>{{ donor['blood_group'] }}</strong></td>
+                            <td>{{ donor['city'] }}</td>
+                            <td>
+                                {% if donor['availability'] == 'Available' %}
+                                    <span class="badge badge-available">Available</span>
+                                {% else %}
+                                    <span class="badge badge-unavailable">Unavailable</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('donor_details', donor_id=donor['id']) }}" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">View Details</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p style="margin-top: 1.5rem; color: #777;">No matching records found. Refine your query parameters and search again.</p>
+    {% endif %}
+</div>
+{% endblock %}

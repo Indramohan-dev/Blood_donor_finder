@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2 style="text-align: center;">Register as Search User</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 1.5rem;">Create an account to securely view donor contact info</p>
+    
+    <form action="{{ url_for('register_searcher') }}" method="POST">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Jane Doe">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="name@domain.com">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required placeholder="Choose a secure password">
+        </div>
+
+        <button type="submit" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">Register as Search User</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+        Already registered? <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+</div>
+{% endblock %}

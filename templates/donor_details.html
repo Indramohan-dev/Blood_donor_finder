@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Donor Contact details</h2>
+    <p style="color: #666; margin-bottom: 1.5rem;">Access granted under authenticated application terms.</p>
+    
+    <div style="border-top: 1px solid #eee; padding-top: 1.5rem;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="font-weight: bold; width: 40%; padding: 0.8rem 0;">Name</td>
+                <td style="padding: 0.8rem 0;">{{ donor['name'] }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; padding: 0.8rem 0;">Blood Group</td>
+                <td style="padding: 0.8rem 0;"><strong style="color: #c0392b; font-size: 1.2rem;">{{ donor['blood_group'] }}</strong></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; padding: 0.8rem 0;">City</td>
+                <td style="padding: 0.8rem 0;">{{ donor['city'] }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; padding: 0.8rem 0;">Phone Number</td>
+                <td style="padding: 0.8rem 0; color: #1a73e8; font-weight: bold;">{{ donor['phone'] }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; padding: 0.8rem 0;">Email Address</td>
+                <td style="padding: 0.8rem 0;">{{ donor['email'] }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; padding: 0.8rem 0;">Availability Status</td>
+                <td style="padding: 0.8rem 0;">
+                    {% if donor['availability'] == 'Available' %}
+                        <span class="badge badge-available">Available</span>
+                    {% else %}
+                        <span class="badge badge-unavailable">Unavailable</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+        <a href="{{ url_for('search') }}" class="btn btn-secondary">Back to Search Results</a>
+        <a href="tel:{{ donor['phone'] }}" class="btn btn-primary">Call Now</a>
+    </div>
+</div>
+{% endblock %}

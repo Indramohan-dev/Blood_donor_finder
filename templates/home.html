@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="text-align: center;">
+    <h1>Save Lives, Donate Blood</h1>
+    <p style="font-size: 1.1rem; color: #555555; max-width: 600px; margin: 1rem auto;">
+        An easy and accessible platform for pairing voluntary blood donors with individuals seeking standard or urgent blood groups nearby.
+    </p>
+</div>
+
+<div class="grid-container">
+    <!-- Action Cards -->
+    <div class="card" style="text-align: center;">
+        <h3>Become a Donor</h3>
+        <p style="margin-bottom: 1.5rem; color: #666;">Register your basic medical and contact details to help save lives.</p>
+        <a href="{{ url_for('register_donor') }}" class="btn btn-primary">Register as Donor</a>
+    </div>
+
+    <div class="card" style="text-align: center;">
+        <h3>Search User</h3>
+        <p style="margin-bottom: 1.5rem; color: #666;">Create a search profile to find donor details safely and securely.</p>
+        <a href="{{ url_for('register_searcher') }}" class="btn btn-secondary">Register as Searcher</a>
+    </div>
+
+    <div class="card" style="text-align: center;">
+        <h3>Find Blood</h3>
+        <p style="margin-bottom: 1.5rem; color: #666;">Search matching donors in real-time by blood type and city location.</p>
+        <a href="{{ url_for('search') }}" class="btn btn-primary">Search Donors</a>
+    </div>
+</div>
+{% endblock %}

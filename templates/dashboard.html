@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Welcome to your Dashboard, {{ session['user_name'] }}</h2>
+    <p style="color: #666;">Account Category: <strong>{{ session['user_role']|capitalize }} Account</strong></p>
+</div>
+
+{% if role == 'donor' %}
+<!-- Donor Dashboard -->
+<div class="grid-container">
+    <div class="card">
+        <h3>Donor Details</h3>
+        <p style="margin-bottom: 0.5rem;"><strong>Blood Group:</strong> {{ profile['blood_group'] }}</p>
+        <p style="margin-bottom: 0.5rem;"><strong>City:</strong> {{ profile['city'] }}</p>
+        <p style="margin-bottom: 0.5rem;"><strong>Phone:</strong> {{ profile['phone'] }}</p>
+        <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> {{ profile['email'] }}</p>
+        <p style="margin-bottom: 0.5rem;"><strong>Current Status:</strong> 
+            {% if profile['availability'] == 'Available' %}
+                <span class="badge badge-available">Available</span>
+            {% else %}
+                <span class="badge badge-unavailable">Unavailable</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Update Availability</h3>
+        <p style="margin-bottom: 1rem; color: #666;">Toggle your status to control if coordinators contact you.</p>
+        
+        <form action="{{ url_for('update_availability') }}" method="POST">
+            <div class="form-group">
+                <label for="availability">Set Status</label>
+                <select name="availability" id="availability" required>
+                    <option value="Available" {% if profile['availability'] == 'Available' %}selected{% endif %}>Available</option>
+                    <option value="Unavailable" {% if profile['availability'] == 'Unavailable' %}selected{% endif %}>Unavailable</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Status</button>
+        </form>
+    </div>
+</div>
+
+{% else %}
+<!-- Search User Dashboard -->
+<div class="card">
+    <h3>Search Utility Hub</h3>
+    <p style="margin-bottom: 1.5rem; color: #555;">
+        As a search user, you can view matched donors and read their contact details to coordinate donation needs.
+    </p>
+    <a href="{{ url_for('search') }}" class="btn btn-primary">Search for Active Donors</a>
+</div>
+{% endif %}
+{% endblock %}
